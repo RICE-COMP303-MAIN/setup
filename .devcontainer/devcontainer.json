@@ -1,0 +1,32 @@
+{
+  "name": "comp303",
+  "build": { "dockerfile": "Dockerfile" },
+
+  "initializeCommand": "echo .> .git/commondir",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/${localWorkspaceFolderBasename},type=bind",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "mounts": [
+    "source=${localWorkspaceFolder}/.devcontainer,target=/workspaces/${localWorkspaceFolderBasename}/.devcontainer,type=bind,readonly",
+    "source=${localWorkspaceFolder}/.git,target=/workspaces/${localWorkspaceFolderBasename}/.git,type=bind",
+    "source=${localWorkspaceFolder}/.git/hooks,target=/workspaces/${localWorkspaceFolderBasename}/.git/hooks,type=bind,readonly",
+    "source=${localWorkspaceFolder}/.git/config,target=/workspaces/${localWorkspaceFolderBasename}/.git/config,type=bind,readonly",
+    "source=${localWorkspaceFolder}/.git/commondir,target=/workspaces/${localWorkspaceFolderBasename}/.git/commondir,type=bind,readonly",
+    "source=comp303-config,target=/home/comp303/.config,type=volume"
+  ],
+
+  "init": true,
+  "containerUser": "comp303",
+  "remoteUser": "comp303",
+  "containerEnv": {
+    "GIT_CONFIG_GLOBAL": "/home/comp303/.config/git/config",
+    "CLAUDE_CONFIG_DIR": "/home/comp303/.config/claude"
+  },
+  "runArgs": ["--cap-drop=ALL", "--security-opt=no-new-privileges"],
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["anthropic.claude-code", "ms-python.python"],
+      "settings": { "python.analysis.typeCheckingMode": "standard" }
+    }
+  }
+}
