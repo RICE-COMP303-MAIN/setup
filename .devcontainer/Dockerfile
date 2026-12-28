@@ -15,6 +15,10 @@ USER comp303
 ENV LANG="C.UTF-8"
 ENV EDITOR="micro"
 ENV PATH="/home/comp303/.local/bin:${PATH}"
+COPY --chown=comp303:comp303 gradle-warmup /home/comp303/gradle-warmup
+RUN cd ~/gradle-warmup \
+ && sh gradlew --no-daemon build jacocoTestReport \
+ && rm -rf ~/gradle-warmup
 RUN mkdir -p ~/.config/git \
  && curl -fsSL https://claude.ai/install.sh | bash \
  && claude --version
